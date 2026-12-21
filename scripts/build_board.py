@@ -23,7 +23,7 @@ class GoingLabel(HTMLParser):
 def build():
     page = Path("index.html").read_text()
     font = base64.b64encode(Path("assets/shipmas.woff2").read_bytes()).decode("ascii")
-    art = [Path(f"assets/{name}.svg").read_text() for name in ("gift", "letter", "laptop")]
+    art = [Path(f"assets/{name}.svg").read_text() for name in ("gift", "letter", "laptop", "registration")]
     css = Path("assets/shipmas.css").read_text().replace("SHIP_FONT", font)
     script = Path("assets/shipmas.js").read_text().replace("SHIP_ART", json.dumps(art))
     page = page.replace("</style>", css + "</style>", 1)

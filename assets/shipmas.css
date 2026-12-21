@@ -14,3 +14,14 @@ body[data-role=reception] .big{font-size:5.7vw;line-height:1.16;letter-spacing:-
 :is([data-door-scene=ink],[data-panel-layout=night]) #ship{color:#fffdf3;text-align:center;justify-content:center}
 :is([data-door-scene=ink],[data-panel-layout=night]) .tag{justify-content:center;color:#c7dbff}
 :is([data-door-scene=ink],[data-panel-layout=night]) #ship svg{display:none}
+
+/* A separate registration code, including a four-module white quiet zone. */
+#ship.promo { justify-content:space-between; text-align:left; padding:0 4vw }
+#ship.promo .tag { justify-content:flex-start; font-size:2.55vw }
+#ship.promo .tag b { font-family:BrandDM,Snow,sans-serif; font-size:2.2vw }
+.promo-title { font-size:5.65vw; line-height:1.1; letter-spacing:-.04em; margin:1.9vh 0 }
+.event-name { font-size:2.6vw; letter-spacing:-.035em }
+.details { font-size:1.85vw; margin-top:.7vh }
+.signup { background:#2446c5; color:white; text-align:center; padding:1vw 1vw .8vw; font-size:2.45vw; line-height:1.3 }
+#ship.promo .signup svg { display:block; width:19vw; height:19vw; margin-bottom:.65vh; shape-rendering:crispEdges }
+.signup small { display:block; font-size:1.5vw; color:#eef5ff }
