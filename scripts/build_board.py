@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import base64
+import json
 import re
 from urllib.request import Request, urlopen
 
@@ -21,6 +22,12 @@ class GoingLabel(HTMLParser):
 
 def build():
     page = Path("index.html").read_text()
+    font = base64.b64encode(Path("assets/shipmas.woff2").read_bytes()).decode("ascii")
+    art = [Path(f"assets/{name}.svg").read_text() for name in ("gift", "letter", "laptop")]
+    css = Path("assets/shipmas.css").read_text().replace("SHIP_FONT", font)
+    script = Path("assets/shipmas.js").read_text().replace("SHIP_ART", json.dumps(art))
+    page = page.replace("</style>", css + "</style>", 1)
+    page = page.replace("  let lastDay;", script + "\n  let lastDay;", 1)
     marker = '<span class="count" data-luma-going>'
     if marker in page:
         request = Request(EVENT, headers={"User-Agent": "Mozilla/5.0 (compatible; MonospaceKiosk/1.0)", "Accept-Language": "en-US,en;q=0.9"})
@@ -78,6 +85,8 @@ def build():
 .reception-note {font-size:1.65vw;color:#c5d6df}
 .reception-contact-note {font-size:1.4vw;color:#c5d6df}
 </style>""", 1)
+    if len(reception.encode()) > 2 * 1024 * 1024:
+        raise ValueError("Reception exceeds offline size limit")
     reception_dir = output / "boards" / "reception-1107"
     reception_dir.mkdir(parents=True, exist_ok=True)
     (reception_dir / "index.html").write_text(reception)

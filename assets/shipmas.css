@@ -1,0 +1,16 @@
+@font-face{font-family:Snow;src:url(data:font/woff2;base64,SHIP_FONT);font-weight:700}
+body.shipmas .poster .hero{display:none!important}
+#ship{display:none}
+body.shipmas #ship{display:flex}
+#ship{align-items:center;justify-content:space-between;font:700 2.15vw/1.25 BrandDM,Snow,sans-serif;position:relative;min-height:0;color:#132045;transform:translate(var(--door-x,0px),var(--door-y,0px))}
+.tag{display:flex;align-items:center;gap:1.1vw;color:#284ace;letter-spacing:-.025em}
+.tag b{font:700 1.9vw/1 BrandDM;color:white;background:#284ace;padding:.43vw .8vw;letter-spacing:.01em}
+.big{font-size:7.6vw;line-height:.99;letter-spacing:-.06em;margin:2.6vh 0 3.2vh}
+body[data-role=reception] .big{font-size:5.7vw;line-height:1.16;letter-spacing:-.045em}
+.line{font-size:2.45vw}
+#ship svg{width:34vw;height:91%;flex:none}
+:is([data-door-scene=sage],[data-panel-layout=mirror]) #ship{flex-direction:row-reverse;text-align:right}
+:is([data-door-scene=sage],[data-panel-layout=mirror]) .tag{justify-content:flex-end}
+:is([data-door-scene=ink],[data-panel-layout=night]) #ship{color:#fffdf3;text-align:center;justify-content:center}
+:is([data-door-scene=ink],[data-panel-layout=night]) .tag{justify-content:center;color:#c7dbff}
+:is([data-door-scene=ink],[data-panel-layout=night]) #ship svg{display:none}
